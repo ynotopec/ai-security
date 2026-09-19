@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Propre vs. IA Générative — Quand les machines écrivent votre base de code</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f1117;color:#c9d1d9;line-height:1.7;max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:2rem;color:#e6edf3;margin-bottom:.3rem;border:none}
+h2{font-size:1.4rem;color:#e6edf3;margin:2rem 0 .8rem;border-bottom:1px solid #21262d;padding-bottom:.4rem}
+h3{font-size:1.1rem;color:#c9d1d9;margin:1.5rem 0 .6rem}
+.subtitle{color:#8b949e;font-size:1rem;margin-bottom:2.5rem}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+p{margin-bottom:1.2rem}
+ul{margin:0 0 1.2rem 1.5rem}li{margin-bottom:.5rem}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0}
+th,td{padding:.6rem 1rem;border:1px solid #30363d;text-align:left}
+th{background:#161b22;color:#e6edf3}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+blockquote{border-left:3px solid #58a6ff;padding:.8rem 1.2rem;margin:1.5rem 0;background:rgba(56,139,253,.06);border-radius:0 6px 6px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.82rem;font-weight:600;margin-right:.3rem}
+.badge-green{background:rgba(35,134,54,.15);color:#3fb950;border:1px solid rgba(35,134,54,.3)}
+.badge-orange{background:rgba(187,128,6,.12);color:#d29922;border:1px solid rgba(187,128,6,.3)}
+.badge-red{background:rgba(218,54,51,.12);color:#f85149;border:1px solid rgba(218,54,51,.3)}
+.stat{font-size:1.6rem;font-weight:700;color:#f0883e}
+.stat-label{color:#8b949e;font-size:.9rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1rem 1.2rem}
+.card h4{color:#e6edf3;margin-bottom:.4rem;font-size:1rem}
+.card p{margin:0;font-size:.92rem;color:#8b949e}
+.summary-box{background:rgba(56,139,253,.08);border:1px solid rgba(56,139,253,.2);border-radius:8px;padding:1.2rem;margin:2rem 0}
+.summary-box strong{color:#58a6ff}
+.source-link{font-size:.85rem;color:#8b949e;margin-top:2rem;padding-top:1rem;border-top:1px solid #21262d}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1>Code Propre vs. IA Générative</h1>
+<p class="subtitle">Quand les machines écrivent votre base de code, que reste-t-il du « clean code » ?</p>
+
+<h2>📊 Le constat chiffré</h2>
+
+<p>La littérature récente (2025–2026) livre un tableau sans compromis sur l'impact des agents de codage IA sur les pratiques de développement :</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h4>1.7× plus de bugs</h4>
+    <p>Le code généré par IA crée 1.7 fois plus d'incidents que le code humain (CodeRabbit, 470 PR open-source analysés, déc. 2025)</p>
+  </div>
+  <div class="card">
+    <h4>65% de manque de contexte</h4>
+    <p>Des développeurs utilisant l'IA pour le refactoring rapportent que l'assistant « manque le contexte pertinent » (Qodo, 2025)</p>
+  </div>
+</div>
+
+<h2>🔄 L'ingénierie remonte la pile</h2>
+
+<p>La thèse centrale identifiée par la communauté : <strong>quand l'exécution devient cheap, le goulot d'étranglement n'est plus « comment coder » mais « quoi coder et pourquoi »</strong>. L'ingénierie logicielle se déplace vers le haut de la pile.</p>
+
+<blockquote>Le piège classique : confondre sortie générée et progrès validé. On peut produire des centaines de lignes en une heure, mais si le modèle mental sous-jacent est erroné, on produit du rework en vitesse.</blockquote>
+
+<p>La vitesse de génération mène à moins de refactoring, donc à une dette technique en accumulation. On produit du code plus vite mais on le comprend moins.</p>
+
+<h2>🤖 IA vs Humain : où chacun excelle</h2>
+
+<p>Une étude académique récente (ScienceDirect, mars 2026, <em>Journal of Systems and Software</em>) compare explicitement refactoring par IA vs par humain :</p>
+
+<table>
+  <tr>
+    <th>Critère</th>
+    <th>IA</th>
+    <th>Humain</th>
+  </tr>
+  <tr>
+    <td>Implémentation du pattern</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+    <td>Correct</td>
+  </tr>
+  <tr>
+    <td>Choix du bon pattern</td>
+    <td>Insuffisant</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+  </tr>
+  <tr>
+    <td>Compréhension des compromis</td>
+    <td>Manque de modèle mental</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+  </tr>
+  <tr>
+    <td>Étapes cognitives du refactoring</td>
+    <td>Insuffisant</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+  </tr>
+  <tr>
+    <td>Anticipation des effets de bord</td>
+    <td>Insuffisant</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+  </tr>
+  <tr>
+    <td>Exécution technique</td>
+    <td><span class="badge badge-green">Supérieur</span></td>
+    <td>Correct</td>
+  </tr>
+</table>
+
+<h2>🎭 Le rôle du développeur se redéfinit</h2>
+
+<h3>Pratiques remises en question</h3>
+<ul>
+  <li><strong>Le « clean code » comme code lisible par un humain</strong> — moins critique quand c'est un agent qui lit et modifie le code</li>
+  <li><strong>La revue par pairs humaine comme garde-fou unique</strong> — insuffisante seule, doit être augmentée par des outils automatisés</li>
+  <li><strong>La planification détaillée en amont</strong> — l'IA permet de « penser en codant »</li>
+</ul>
+
+<h3>Pratiques conservées et amplifiées</h3>
+<ul>
+  <li><strong>Le design system et les conventions</strong> — un agent obéit mieux aux patterns qu'aux intentions floues</li>
+  <li><strong>La spécification du problème</strong> — c'est là que la valeur ajoutée humaine se déplace</li>
+  <li><strong>Les tests et la vérification</strong> — deviennent le critère de qualité principal, pas la forme du code</li>
+  <li><strong>Le contexte métier</strong> — l'IA n'a pas l'historique de l'organisation</li>
+</ul>
+
+<h2>💡 La nouvelle définition du « code propre »</h2>
+
+<div class="summary-box">
+  <strong>Un code « propre » pour un agent</strong> = un code modulaire, bien nommé, bien testé.<br><br>
+  <strong>Un code « propre » pour un humain</strong> = en plus lisible par un humain, avec un récit cohérent.<br><br>
+  Les deux se chevauchent, mais pas complètement.
+</div>
+
+<p>Le code n'est plus un artefact humain mais un <strong>artefact d'orchestration</strong>. Le développeur senior doit souvent <em>re-engineer la logique avant même de pouvoir corriger</em> — un problème identifié par Amir Kacem comme le cœur du nouveau défi.</p>
+
+<h2>🛡️ Les nouveaux garde-fous</h2>
+
+<p>Les outils de code review (CodeRabbit, SonarQube) se positionnent explicitement sur cette nouvelle réalité : l'IA code, mais il faut un garde-fou automatisé pour la qualité. Le modèle devient « un membre junior très compétent mais parfois peu fiable » (InfoWorld, 2025) — et ce jugement de fiabilité est précisément le travail humain qui reste.</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h4>Outils automatisés</h4>
+    <p>SonarQube, CodeRabbit, Qodo : vérification de qualité à l'échelle, détection de dette structurelle</p>
+  </div>
+  <div class="card">
+    <h4>Jugement humain</h4>
+    <p>Choix architecturaux, compromis, contexte métier, validation des specs — là où l'IA échoue</p>
+  </div>
+</div>
+
+<p class="source-link">Sources : CodeRabbit State of AI Code Generation Report (2025) · Qodo State of AI Code Quality (2025) · Journal of Systems and Software (2026) · Network Perspective · InfoWorld (2025)</p>
+
+</body>
+</html>
